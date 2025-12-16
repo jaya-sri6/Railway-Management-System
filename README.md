@@ -444,5 +444,3 @@ This project is for educational purposes.
 Railway Management System - Full Stack Java Web Application
 
 ---
-
-**Happy Coding! 🚀**
