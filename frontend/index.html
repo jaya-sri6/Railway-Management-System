@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Railway Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-train"></i>
+            <span>RailWay Pro</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+            <li><a href="#" class="nav-link" data-page="trains">Trains</a></li>
+            <li><a href="#" class="nav-link" data-page="passengers">Passengers</a></li>
+            <li><a href="#" class="nav-link" data-page="bookings">Bookings</a></li>
+            <li><a href="#" class="nav-link" data-page="search">Search</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <h1>Welcome to RailWay Pro</h1>
+                <p>Your complete railway management solution</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showPage('search')">
+                        <i class="fas fa-search"></i> Search Trains
+                    </button>
+                    <button class="btn btn-secondary" onclick="showPage('bookings')">
+                        <i class="fas fa-ticket-alt"></i> Book Ticket
+                    </button>
+                </div>
+            </div>
+            <div class="features">
+                <div class="feature-card" onclick="showPage('trains')" style="cursor: pointer;">
+                    <i class="fas fa-train"></i>
+                    <h3>Train Management</h3>
+                    <p>Add, update, and manage trains efficiently</p>
+                </div>
+                <div class="feature-card" onclick="showPage('passengers')" style="cursor: pointer;">
+                    <i class="fas fa-users"></i>
+                    <h3>Passenger Portal</h3>
+                    <p>Register and manage passenger information</p>
+                </div>
+                <div class="feature-card" onclick="showPage('bookings')" style="cursor: pointer;">
+                    <i class="fas fa-ticket-alt"></i>
+                    <h3>Easy Booking</h3>
+                    <p>Book and cancel tickets with ease</p>
+                </div>
+                <div class="feature-card" onclick="showPage('search')" style="cursor: pointer;">
+                    <i class="fas fa-search"></i>
+                    <h3>Smart Search</h3>
+                    <p>Find trains by route quickly</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trains Page -->
+        <section id="trains" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-train"></i> Train Management</h2>
+                <button class="btn btn-primary" onclick="openTrainModal()">
+                    <i class="fas fa-plus"></i> Add Train
+                </button>
+            </div>
+            <div class="table-container">
+                <table id="trainsTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Train Name</th>
+                            <th>Source</th>
+                            <th>Destination</th>
+                            <th>Departure</th>
+                            <th>Arrival</th>
+                            <th>Seats</th>
+                            <th>Fare (₹)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Passengers Page -->
+        <section id="passengers" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-users"></i> Passenger Management</h2>
+                <button class="btn btn-primary" onclick="openPassengerModal()">
+                    <i class="fas fa-user-plus"></i> Register Passenger
+                </button>
+            </div>
+            <div class="table-container">
+                <table id="passengersTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Bookings Page -->
+        <section id="bookings" class="page">
+            <div class="page-header">
+                <h2><i class="fas fa-ticket-alt"></i> Booking Management</h2>
+                <button class="btn btn-primary" onclick="openBookingModal()">
+                    <i class="fas fa-plus"></i> New Booking
+                </button>
+            </div>
+            <div class="table-container">
+                <table id="bookingsTable">
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Passenger</th>
+                            <th>Train</th>
+                            <th>Seats</th>
+                            <th>Fare (₹)</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Search Page -->
+        <section id="search" class="page">
+            <div class="search-container">
+                <h2><i class="fas fa-search"></i> Search Trains</h2>
+                <div class="search-form">
+                    <div class="form-group">
+                        <label>From</label>
+                        <input type="text" id="searchSource" placeholder="Enter source station">
+                    </div>
+                    <div class="form-group">
+                        <label>To</label>
+                        <input type="text" id="searchDestination" placeholder="Enter destination">
+                    </div>
+                    <button class="btn btn-primary" onclick="searchTrains()">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+                <div id="searchResults" class="search-results"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Train Modal -->
+    <div id="trainModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="trainModalTitle">Add Train</h3>
+                <button class="close-btn" onclick="closeModal('trainModal')">&times;</button>
+            </div>
+            <form id="trainForm" onsubmit="saveTrain(event)">
+                <input type="hidden" id="trainId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Train Name</label>
+                        <input type="text" id="trainName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Total Seats</label>
+                        <input type="number" id="totalSeats" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Source</label>
+                        <input type="text" id="source" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Destination</label>
+                        <input type="text" id="destination" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Departure Time</label>
+                        <input type="time" id="departureTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Arrival Time</label>
+                        <input type="time" id="arrivalTime" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Fare Per Seat (₹)</label>
+                    <input type="number" id="farePerSeat" step="0.01" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('trainModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Train</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Passenger Modal -->
+    <div id="passengerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="passengerModalTitle">Register Passenger</h3>
+                <button class="close-btn" onclick="closeModal('passengerModal')">&times;</button>
+            </div>
+            <form id="passengerForm" onsubmit="savePassenger(event)">
+                <input type="hidden" id="passengerId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="passengerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" id="passengerAge" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="passengerPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="passengerEmail" required>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('passengerModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Book Ticket</h3>
+                <button class="close-btn" onclick="closeModal('bookingModal')">&times;</button>
+            </div>
+            <form id="bookingForm" onsubmit="createBooking(event)">
+                <div class="form-group">
+                    <label>Select Passenger</label>
+                    <select id="bookingPassenger" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Select Train</label>
+                    <select id="bookingTrain" required onchange="updateFareInfo()"></select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Number of Seats</label>
+                        <input type="number" id="bookingSeats" min="1" required oninput="updateFareInfo()">
+                    </div>
+                    <div class="form-group">
+                        <label>Total Fare (₹)</label>
+                        <input type="text" id="bookingFare" readonly>
+                    </div>
+                </div>
+                <div id="trainInfo" class="train-info"></div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('bookingModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
