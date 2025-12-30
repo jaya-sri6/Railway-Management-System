@@ -2,20 +2,6 @@
 
 A full-stack Railway Management System built with **Java Backend** and **HTML/CSS/JavaScript Frontend**.
 
-## 📋 Table of Contents
-
-- [Features](#features)
-- [Architecture](#architecture)
-- [Project Structure](#project-structure)
-- [Prerequisites](#prerequisites)
-- [Installation & Setup](#installation--setup)
-- [Running the Application](#running-the-application)
-- [API Documentation](#api-documentation)
-- [Screenshots](#screenshots)
-- [Technologies Used](#technologies-used)
-
----
-
 ## ✨ Features
 
 ### Train Management
